@@ -1,0 +1,28 @@
+# 本地凭据与真实资产配置（只提交 .env.example / inventory.example.json）
+.env
+.env.*
+!.env.example
+inventory.json
+.data/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Java / Maven
+target/
+*.class
+*.log
+.mvn/wrapper/maven-wrapper.jar
+
+# 前端依赖与产物（package-lock.json 必须提交）
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE 与系统文件
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

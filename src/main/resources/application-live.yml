@@ -1,0 +1,12 @@
+# live 模式：真实模型 + 真实探针 + 独立的应用 MySQL（APP_DB_*，与 MONITOR_MYSQL_* 只读账号严格隔离）。
+# 数据源、模型客户端与探针 bean 在 LiveConfiguration 中显式创建；缺失配置会启动失败并明确提示。
+spring:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema-mysql.sql
+      encoding: UTF-8
+
+app:
+  mode: live
+  inventory-path: ./inventory.json

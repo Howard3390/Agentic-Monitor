@@ -1,0 +1,70 @@
+# 公共配置；默认使用 demo 配置档（离线演示），live 通过 spring.profiles.active=live 启用。
+server:
+  address: 127.0.0.1
+  port: 8082
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-exception: false
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: agentic-monitor-java
+  profiles:
+    default: demo
+  main:
+    banner-mode: "off"
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  mode: demo
+  inventory-path: classpath:demo/inventory-demo.json
+  # 单个任务总超时（含排队时间）
+  task-timeout: 120s
+  # 单轮模型调用超时
+  model-round-timeout: 60s
+  # 单次探针执行超时
+  probe-timeout: 30s
+  limits:
+    # 同时运行的任务数（有界线程池大小）
+    max-concurrent-tasks: 4
+    # 等待执行的任务队列长度；队列 + 运行数已满时返回 429 queue_full
+    queue-capacity: 16
+    # 同时执行的探针数
+    max-concurrent-probes: 8
+    # 等待执行的探针队列长度；满时返回结构化错误 probe_busy
+    probe-queue-capacity: 16
+    # 单个资产同时执行的探针数量；超出返回 asset_busy
+    per-asset-concurrency: 1
+    # 单个资产每分钟允许的探针请求次数；超出返回 rate_limited
+    per-asset-requests-per-minute: 20
+    # 模型调用线程上限
+    max-concurrent-model-calls: 8
+  session:
+    # 会话上下文保留的最近问答对数
+    max-exchanges: 6
+    # 会话上下文保留的字符上限
+    max-context-chars: 12000
+  events:
+    # 每个任务保留的事件记录上限（先完成后订阅时回放）
+    max-per-task: 500
+  demo:
+    # demo 模拟探针/模型延迟（毫秒），仅用于让页面看到真实进度
+    probe-delay-ms: 350
+    slow-probe-delay-ms: 2500
+    model-delay-ms: 120
+    snmp-sample-window-ms: 200
+
+logging:
+  level:
+    root: INFO
+    com.agentic.monitor: INFO
+    # AgentScope 仅在 DEBUG 下打印模型请求/响应体，保持 INFO 避免泄露提示词与对话内容
+    io.agentscope: INFO

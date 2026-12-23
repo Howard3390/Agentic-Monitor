@@ -1,0 +1,60 @@
+{
+  "assets": {
+    "example-linux": {
+      "kind": "snmp_v2c",
+      "profile": "linux_host",
+      "display_name": "Linux 主机（示例）",
+      "description": "演示数据：CPU 正常、MySQL 连接占用率较高（模拟）",
+      "host": "192.0.2.20",
+      "port": 161,
+      "community_env": "LINUX_SNMP_COMMUNITY",
+      "services": {
+        "docker": {
+          "host_env": "MONITOR_SSH_HOST",
+          "port_env": "MONITOR_SSH_PORT",
+          "user_env": "MONITOR_SSH_USER",
+          "password_env": "MONITOR_SSH_PASSWORD"
+        },
+        "mysql": {
+          "host_env": "MONITOR_MYSQL_HOST",
+          "port_env": "MONITOR_MYSQL_PORT",
+          "user_env": "MONITOR_MYSQL_USER",
+          "password_env": "MONITOR_MYSQL_PASSWORD"
+        }
+      }
+    },
+    "example-fallback": {
+      "kind": "snmp_v2c",
+      "profile": "linux_host",
+      "display_name": "Linux 主机（分区回退示例）",
+      "description": "演示数据：dskTable 为空，分区回退到 hrStorage（模拟）",
+      "host": "192.0.2.21",
+      "port": 161,
+      "community_env": "LINUX_SNMP_COMMUNITY",
+      "services": {}
+    },
+    "example-slow": {
+      "kind": "snmp_v2c",
+      "profile": "linux_host",
+      "display_name": "慢速演示主机",
+      "description": "演示数据：Docker 探针超时与可取消的慢速任务（模拟）",
+      "host": "192.0.2.22",
+      "port": 161,
+      "community_env": "LINUX_SNMP_COMMUNITY",
+      "services": {
+        "docker": {
+          "host_env": "MONITOR_SSH_HOST",
+          "port_env": "MONITOR_SSH_PORT",
+          "user_env": "MONITOR_SSH_USER",
+          "password_env": "MONITOR_SSH_PASSWORD"
+        },
+        "mysql": {
+          "host_env": "MONITOR_MYSQL_HOST",
+          "port_env": "MONITOR_MYSQL_PORT",
+          "user_env": "MONITOR_MYSQL_USER",
+          "password_env": "MONITOR_MYSQL_PASSWORD"
+        }
+      }
+    }
+  }
+}
